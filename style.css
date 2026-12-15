@@ -1,0 +1,122 @@
+:root {
+  --bg: #faf8f5;
+  --text: #1f1d1a;
+  --muted: #5c5750;
+  --accent: #1f5f8b;
+  --accent-hover: #164566;
+  --line: #e4dfd7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514;
+    --text: #ece8e2;
+    --muted: #a7a097;
+    --accent: #7db8e0;
+    --accent-hover: #a8d1ee;
+    --line: #2e2b28;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.links li {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Whole row is the tap target, at least 48px tall. */
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.75rem 0;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.links a::after {
+  content: "\2192";
+  transition: transform 0.15s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--accent-hover);
+}
+
+.links a:hover::after,
+.links a:focus-visible::after {
+  transform: translateX(0.25rem);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 40rem) {
+  main {
+    padding-top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a::after {
+    transition: none;
+  }
+}
